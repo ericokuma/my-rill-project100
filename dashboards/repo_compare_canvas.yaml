@@ -1,0 +1,119 @@
+# Explore YAML
+# Reference documentation: https://docs.rilldata.com/reference/project-files/canvas-dashboards
+
+type: canvas
+defaults:
+  time_range: PT24H
+  comparison_mode: time
+display_name: Rill vs DuckDb activity
+rows:
+  - items:
+      - markdown:
+          title: ""
+          description: ""
+          content: "# DuckDB"
+          alignment:
+            horizontal: center
+            vertical: middle
+        width: 12
+    height: 40px
+  - items:
+      - kpi_grid:
+          metrics_view: rill_commits_metrics
+          measures:
+            - number_of_commits
+            - sum_of_additions
+            - sum_of_deletions
+            - percent_code_change
+          comparison:
+            - delta
+            - percent_change
+        width: 12
+    height: 201px
+  - items:
+      - combo_chart:
+          color:
+            field: measures
+            legendOrientation: top
+            type: nominal
+          description: ""
+          metrics_view: duckdb_commits_metrics
+          title: ""
+          vl_config: null
+          x:
+            field: second_directory
+            limit: 40
+            type: nominal
+          y1:
+            field: sum_of_deletions
+            mark: bar
+            type: quantitative
+            zeroBasedOrigin: true
+          y2:
+            field: count_distinct_filename
+            mark: line
+            type: quantitative
+            zeroBasedOrigin: true
+        width: 12
+    height: 426px
+  - items:
+      - table:
+          columns:
+            - username
+            - count_distinct_commit_hash
+            - sum_of_additions
+            - sum_of_deletions
+            - count_distinct_filename
+          metrics_view: duckdb_commits_metrics
+        width: 12
+    height: 40px
+  - items:
+      - markdown:
+          title: ""
+          description: ""
+          content: "# Rill"
+          alignment:
+            horizontal: center
+            vertical: middle
+        width: 12
+    height: 40px
+  - items:
+      - kpi_grid:
+          metrics_view: duckdb_commits_metrics
+          measures:
+            - count_distinct_commit_hash
+            - sum_of_additions
+            - sum_of_deletions
+            - percent_code_change
+          comparison:
+            - delta
+            - percent_change
+        width: 12
+    height: 128px
+  - items:
+      - line_chart:
+          metrics_view: rill_commits_metrics
+          title: ""
+          description: ""
+          color: hsl(240,100%,67%)
+          x:
+            field: date
+            limit: 20
+            sort: -y
+            type: temporal
+          y:
+            field: number_of_commits
+            type: quantitative
+            zeroBasedOrigin: true
+        width: 12
+    height: 320px
+  - items:
+      - table:
+          metrics_view: rill_commits_metrics
+          columns:
+            - username
+            - number_of_commits
+            - sum_of_additions
+            - sum_of_deletions
+        width: 6
+    height: 300px

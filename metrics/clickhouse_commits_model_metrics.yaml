@@ -1,0 +1,54 @@
+# Metrics view YAML
+# Reference documentation: https://docs.rilldata.com/reference/project-files/dashboards
+
+version: 1
+type: metrics_view 
+
+display_name: Clickhouse Commits Model
+model: clickhouse_commits_model
+timeseries: date
+
+dimensions:
+  - name: date
+    display_name: Date
+    column: date
+  - name: commit_hash
+    display_name: Commit Hash
+    column: commit_hash
+  - name: commit_message
+    display_name: Commit Message
+    column: commit_message
+  - name: username
+    display_name: Username
+    column: username
+  - name: is_merge_commit
+    display_name: Is Merge Commit
+    column: is_merge_commit
+  - name: file_path
+    display_name: File Path
+    column: file_path
+  - name: filename
+    display_name: Filename
+    column: filename
+  - name: file_extension
+    display_name: File Extension
+    column: file_extension
+  - name: first_directory
+    display_name: First Directory
+    column: first_directory
+  - name: second_directory
+    display_name: Second Directory
+    column: second_directory
+  - name: second_directory_concat
+    display_name: Second Directory Concat
+    column: second_directory_concat
+  - name: previous_file_path
+    display_name: Previous File Path
+    column: previous_file_path
+
+measures:
+  - name: total_records
+    display_name: Total records
+    expression: COUNT(*)
+    description: ""
+    format_preset: humanize
